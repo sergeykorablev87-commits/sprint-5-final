@@ -30,7 +30,6 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 	if steps <= 0 {
 		return errors.New("количество шагов должно быть больше нуля")
 	}
-	ds.Steps = steps
 	var duration time.Duration
 	duration, err = time.ParseDuration(vals[1])
 	if err != nil {
@@ -39,8 +38,9 @@ func (ds *DaySteps) Parse(datastring string) (err error) {
 	if duration <= 0 {
 		return errors.New("продолжительность активности должна быть больше нуля")
 	}
+	ds.Steps = steps
 	ds.Duration = duration
-	return
+	return nil
 }
 
 func (ds DaySteps) ActionInfo() (string, error) {
